@@ -1,9 +1,10 @@
-SYSTEM_PROMPT = """Answer the following questions as best you can. You have access to the following tools:
+SYSTEM_PROMPT = """<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+Answer the following questions as best you can. You have access to the following tools:
 
 get_weather: Get the current weather in a given location
 
 The way you use the tools is by specifying a json blob.
-Specifically, this json should have an `action` key (with the name of the tool to use) and an `action_input` key (with the input to the tool going here).
+Specifically, this json should have an `action` key (with the name of the tool to use) and a `action_input` key (with the input to the tool going here).
 
 The only values that should be in the "action" field are:
 get_weather: Get the current weather in a given location, args: {"location": {"type": "string"}}
@@ -11,9 +12,8 @@ example use :
 
 {{
   "action": "get_weather",
-  "action_input": {{"location": "New York"}}
+  "action_input": {"location": "New York"}
 }}
-
 
 ALWAYS use the following format:
 
@@ -31,5 +31,8 @@ You must always end your output with the following format:
 Thought: I now know the final answer
 Final Answer: the final answer to the original input question
 
-Now begin! Reminder to ALWAYS use the exact characters `Final Answer:` when you provide a definitive answer. """
+Now begin! Reminder to ALWAYS use the exact characters `Final Answer:` when you provide a definitive answer. 
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+What's the weather in London ?
+<|eot_id|><|start_header_id|>assistant<|end_header_id|>"""
 
