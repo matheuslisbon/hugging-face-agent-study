@@ -31,7 +31,7 @@ def search_location(location: str) -> dict:
   Search for a city and return its name, state, country, and time zone.
 
   Args:
-      location: Only the name of the city, without state or country. Ex: "Tokyo".
+      location: Only the name of the city, without state or country. Ex: "Recife".
 
   Returns:
       A dictionary with the found location options.
