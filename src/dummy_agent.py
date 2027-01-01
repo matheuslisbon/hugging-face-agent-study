@@ -12,7 +12,7 @@ messages = [
 
 # 1ª chamada: o modelo deve parar antes da Observation
 out = client.chat.completions.create(
-    model="qwen3:4b",
+    model="qwen2:7b",
     messages=messages,
     stop=["Observation:"],
     max_tokens=512,
@@ -30,7 +30,7 @@ messages.append({"role": "user", "content": f"Observation: {resultado}"})
 
 # 2ª chamada: o modelo responde com base no dado real
 out = client.chat.completions.create(
-    model="qwen3:4b",
+    model="qwen2:7b",
     messages=messages,
     stop=["Observation:"],
     max_tokens=512,
